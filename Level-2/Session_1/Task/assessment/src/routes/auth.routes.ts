@@ -16,7 +16,24 @@ const router = Router();
  *   post:
  *     tags: [Auth]
  *     summary: Register a new user
- *     // TODO: complete parameters, requestBody, responses
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [name, email, password]
+ *             properties:
+ *               name: { type: string }
+ *               email: { type: string, format: email }
+ *               password: { type: string, format: password }
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       400:
+ *         description: Invalid input or email already exists
+ *       500:
+ *         description: Server error
  */
 router.post("/register", register);
 
@@ -26,7 +43,23 @@ router.post("/register", register);
  *   post:
  *     tags: [Auth]
  *     summary: Login and receive a JWT
- *     // TODO: complete parameters, requestBody, responses
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [email, password]
+ *             properties:
+ *               email: { type: string, format: email }
+ *               password: { type: string, format: password }
+ *     responses:
+ *       200:
+ *         description: JWT returned successfully
+ *       401:
+ *         description: Invalid credentials
+ *       500:
+ *         description: Server error
  */
 router.post("/login", login);
 
@@ -36,7 +69,11 @@ router.post("/login", login);
  *   schemas:
  *     User:
  *       type: object
- *       // TODO: define properties (name, email, password, role)
+ *       properties:
+ *         name: { type: string }
+ *         email: { type: string, format: email }
+ *         password: { type: string, format: password }
+ *         role: { type: string, enum: [user, admin] }
  */
 
 export default router;
